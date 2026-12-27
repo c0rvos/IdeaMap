@@ -1,0 +1,15 @@
+# Dependencies and local tooling
+node_modules/
+electron-app/node_modules/
+
+# Build outputs that are regenerated locally.
+# dist/ is intentionally tracked so the forhosting branch can serve it on GitHub Pages.
+release/
+backend/target/
+test-results/
+
+# Local secrets and OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
