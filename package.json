@@ -1,0 +1,77 @@
+{
+  "name": "react-vite-tailwind",
+  "private": true,
+  "version": "0.2.0",
+  "description": "IdeaMap desktop app",
+  "author": "IdeaMap",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "playwright test",
+    "icons": "node scripts/make-icon.mjs",
+    "preview": "vite preview",
+    "backend": "cargo build --release --manifest-path backend/Cargo.toml",
+    "test:storage": "npm run backend && node --test tests/storage.cjs",
+    "electron:dev": "npm run backend && node electron/dev.mjs",
+    "electron:start": "npm run backend && npm run build && electron electron/main.cjs",
+    "electron:build": "npm run backend && npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@xyflow/react": "^12.12.1",
+    "clsx": "2.1.1",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.72.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "concurrently": "^10.0.7",
+    "electron": "^45.3.2",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "com.ideamap.desktop",
+    "productName": "IdeaMap",
+    "extraResources": [
+      { "from": "backend/target/release/ideamap-storage.exe", "to": "ideamap-storage.exe" }
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "public"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "public/icon.png"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "IdeaMap-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "IdeaMap-Portable-${version}.${ext}"
+    }
+  }
+}

@@ -25,7 +25,7 @@ Built with React, TypeScript, Vite, and React Flow, packaged as a Windows deskto
 
 | Feature | What it does |
 |---|---|
-| Ideas | Cards with a label, subtitle, notes, tags, five icon styles, and a color from the palette |
+| Ideas | Editable shapes with labels, subtitles, notes, tags, icons, illustrations and color options |
 | Sticky notes | Small non-connected thoughts, one keypress away (`S`) |
 | Media items | Drop or paste images, videos, audio, and documents (up to 200 MB per file) directly onto the canvas |
 | Web links | Paste a URL to create a link card — YouTube, Instagram, TikTok, Vimeo, and more get thumbnails, author, and play **in-app**; other sites open in a new tab |
@@ -38,7 +38,9 @@ Built with React, TypeScript, Vite, and React Flow, packaged as a Windows deskto
 ### Organization
 
 - **Multiple maps** with a library sidebar: all maps, favorites (`★`), and recents, each with a name and description.
-- **Starter templates** — Blank, Discovery, Research, Brainstorm, and Reading — each pre-drawn with example ideas and connections.
+- **Eight starter templates** — Blank, Product discovery, Research, Reading notes, Decision tree, SWOT analysis, Retrospective, and Opportunity map.
+- **Twelve node shapes** — use Add shape on the floating toolbar, or select an idea and change its shape, illustration and color under Appearance.
+- **Browser snapshots** — Share copies a link containing a read-only snapshot of your map, including notes and nested maps. Opening it creates an editable local copy. Use Export for large maps, maps with files, or the desktop app.
 - **Nested maps** with a breadcrumb trail; drill down and back up without losing your place.
 - **Outline view** — a compact table of every idea with notes and connection counts, for when you want lists instead of arrows.
 - **Map search** (`Ctrl F`) highlights matches and dims the rest; cycle through results with one click.
@@ -54,8 +56,8 @@ Built with React, TypeScript, Vite, and React Flow, packaged as a Windows deskto
 
   | File | Contents |
   |---|---|
-  | `ideamap-workspace.json` | All maps, ideas, connections, and settings |
-  | `ideamap-backups.json` | Local backups |
+  | `workspace.json` | All maps, ideas, connections, and settings |
+  | `backups.json` | Local backups |
   | `media\` | Every attached file, as real files on disk |
 
   Change the folder in **Settings → Storage → Choose folder**; existing maps, backups, and media are carried over automatically. The save indicator tells you honestly whether the document was written.
@@ -95,6 +97,17 @@ Built with React, TypeScript, Vite, and React Flow, packaged as a Windows deskto
 
 Local-first. Private by default. Always yours. No backend, account, telemetry, or cloud service is involved — saving failures are reported honestly rather than pretending the document was saved.
 
+## Development
+
+Install dependencies with `npm ci`, then run `npm run dev` for the browser or `npm run electron:dev` for the desktop app. Desktop builds require stable Rust and Cargo. Windows releases bundle the Rust executable.
+
+| Command | Purpose |
+|---|---|
+| `npm run build` | Type-check and build the browser app in `dist/` |
+| `npm run electron:build` | Build the Windows installer and portable app in `release/` |
+| `npm run icons` | Regenerate the Windows icon and PNG |
+| `npm test` | Run the Playwright suite. Install Chromium with `npx playwright install chromium` or set `CHROMIUM_PATH` to an existing executable. |
+
 ## Project structure
 
 | Path | Purpose |
@@ -106,13 +119,12 @@ Local-first. Private by default. Always yours. No backend, account, telemetry, o
 | `src/links.ts` | Link recognition, metadata, and embed resolution |
 | `src/desktop.ts` | Typed bridge to the Electron main process |
 | `src/components/` | Custom nodes, inspector, sidebar, and accessible dialogs |
-| `src/index.css` | Responsive visual system and themes |
+| `src/shapes.ts` | Shape names and outlines shared by the toolbar, inspector and canvas |
+| `src/index.css`, `src/workspace.css`, `src/nodes.css` | Themes, workspace layout and shape styles |
 | `electron/` | Main process, preload bridge, and dev runner |
-| `public/` | App icon and fonts (DM Sans, license included) |
+| `backend/` | Rust storage backend for desktop maps, backups and media. Communicates over standard input and output. |
+| `public/` | App icons and DM Sans license |
 | `scripts/make-icon.mjs` | Generates the app icon from the logo design |
 | `tests/` | Real-browser Playwright workflow checks |
 
-DM Sans is hosted locally; its license is included in `public/fonts/OFL.txt`.
-"# IdeaMap" 
-"# IdeaMap-code" 
-#
+DM Sans is bundled locally via Fontsource. Its license is included in `public/fonts/OFL.txt`.
